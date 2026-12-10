@@ -1,0 +1,195 @@
+def circle_area(radius):
+    pi = 3.14159
+    return pi * (radius ** 2)
+
+
+def rectangle_area(width, height):
+    return width * height
+
+
+def triangle_area(base, height):
+    return 0.5 * base * height
+
+
+def task_1():
+    print("\n--- Завдання 1. Площі геометричних фігур ---")
+    figure = input("Фігура (круг / прямокутник / трикутник): ").strip().lower()
+
+    if figure == "круг":
+        r = float(input("Радіус: "))
+        area = circle_area(r)
+        print(f"Площа круга: {area:g}")
+    elif figure == "прямокутник":
+        w = float(input("Ширина: "))
+        h = float(input("Висота: "))
+        area = rectangle_area(w, h)
+        print(f"Площа прямокутника: {area:g}")
+    elif figure == "трикутник":
+        a = float(input("Основа: "))
+        h = float(input("Висота: "))
+        area = triangle_area(a, h)
+        print(f"Площа трикутника: {area:g}")
+    else:
+        print("Невідома фігура.")
+
+
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+
+def divisors(n):
+    result = []
+    for i in range(1, n + 1):
+        if n % i == 0:
+            result.append(i)
+    return result
+
+
+def digit_sum(n):
+    total = 0
+    for digit in str(abs(n)):
+        total += int(digit)
+    return total
+
+
+def task_2():
+    print("\n--- Завдання 2. Функції для аналізу числа ---")
+    n = int(input("Введіть натуральне число N: "))
+
+    prime_text = "так" if is_prime(n) else "ні"
+    print(f"Просте число: {prime_text}")
+    print(f"Дільники: {divisors(n)}")
+    print(f"Сума цифр: {digit_sum(n)}")
+
+
+def average(grades):
+    if not grades:
+        return 0
+    return sum(grades) / len(grades)
+
+
+def minimum(grades):
+    min_val = grades[0]
+    for grade in grades:
+        if grade < min_val:
+            min_val = grade
+    return min_val
+
+
+def maximum(grades):
+    max_val = grades[0]
+    for grade in grades:
+        if grade > max_val:
+            max_val = grade
+    return max_val
+
+
+def count_above(grades, value):
+    count = 0
+    for grade in grades:
+        if grade > value:
+            count += 1
+    return count
+
+
+def task_3():
+    print("\n--- Завдання 3. Звіт за списком оцінок ---")
+    raw_grades = input("Введіть оцінки через пробіл (наприклад, 10 8 12 9 11): ")
+    grades = [int(x) for x in raw_grades.split()]
+    threshold = int(input("Поріг: "))
+
+    print(f"Середній бал: {average(grades):.1f}")
+    print(f"Мінімальна: {minimum(grades)}")
+    print(f"Максимальна: {maximum(grades)}")
+    print(f"Вище {threshold}: {count_above(grades, threshold)}")
+
+
+def has_min_length(password, min_len=8):
+    return len(password) >= min_len
+
+
+def has_digit(password):
+    for ch in password:
+        if ch.isdigit():
+            return True
+    return False
+
+
+def has_upper(password):
+    for ch in password:
+        if ch.isupper():
+            return True
+    return False
+
+
+def has_lower(password):
+    for ch in password:
+        if ch.islower():
+            return True
+    return False
+
+
+def has_special_char(password):
+    for ch in password:
+        if not ch.isalnum():
+            return True
+    return False
+
+
+def validate_password(password):
+    errors = []
+
+    if not has_min_length(password):
+        errors.append("довжина менша за 8 символів")
+    if not has_digit(password):
+        errors.append("немає цифри")
+    if not has_upper(password):
+        errors.append("немає великої літери")
+    if not has_lower(password):
+        errors.append("немає малої літери")
+    if not has_special_char(password):
+        errors.append("немає спеціального символу")
+
+    is_valid = len(errors) == 0
+    return is_valid, errors
+
+
+def task_4():
+    print("\n--- Завдання 4. Перевірка надійності пароля ---")
+    password = input("Password: ")
+    is_valid, errors = validate_password(password)
+
+    if is_valid:
+        print("Пароль надійний.")
+    else:
+        print("Пароль не відповідає вимогам.")
+        print(f"Не виконано: {', '.join(errors)}")
+
+
+def main():
+    while True:
+        print("\nОберіть завдання для запуску (1–4) або 0 для виходу:")
+        choice = input("Ваш вибір: ").strip()
+
+        if choice == "1":
+            task_1()
+        elif choice == "2":
+            task_2()
+        elif choice == "3":
+            task_3()
+        elif choice == "4":
+            task_4()
+        elif choice == "0":
+            print("Роботу завершено.")
+            break
+        else:
+            print("Невірний вибір. Введіть число від 0 до 4.")
+
+
+if __name__ == "__main__":
+    main()
