@@ -1,0 +1,86 @@
+with open("text.txt", "r", encoding="utf-8") as file:
+    text = file.read()
+
+lines = text.splitlines()
+words = text.split()
+
+max_line = ""
+max_num = 0
+for i, line in enumerate(lines, start=1):
+    if len(line) > len(max_line):
+        max_line = line
+        max_num = i
+
+print(f"Рядків: {len(lines)}")
+print(f"Слів: {len(words)}")
+print(f"Символів: {len(text)}")
+print(f"Найдовший рядок: №{max_num}, {len(max_line)} символів")
+print(f"Текст: {max_line}")
+
+
+# Завдання 2
+fragment = input("Фрагмент: ").lower()
+found = False
+
+with open("text.txt", "r", encoding="utf-8") as file:
+    for i, line in enumerate(file, start=1):
+        clean_line = line.strip()
+        if fragment in clean_line.lower():
+            print(f"{i}: {clean_line}")
+            found = True
+
+if not found:
+    print("Збігів не знайдено.")
+
+
+# Завдання 3
+selected = []
+
+with open("students.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        if line.strip():
+            name, score = line.strip().split(";")
+            score = int(score)
+            if score > 80:
+                selected.append([name, score])
+
+selected.sort(key=lambda x: x[1], reverse=True)
+
+with open("result.txt", "w", encoding="utf-8") as file:
+    for name, score in selected:
+        file.write(f"{name};{score}\n")
+
+
+# Завдання 4
+def read_grades(filename):
+    records = {}
+    with open(filename, "r", encoding="utf-8") as file:
+        for line in file:
+            if line.strip():
+                name, subject, grade = line.strip().split(";")
+                if name not in records:
+                    records[name] = []
+                records[name].append(int(grade))
+    return records
+
+def generate_report(records, output_filename):
+    stats = []
+    for name, grades in records.items():
+        count = len(grades)
+        avg = sum(grades) / count
+        stats.append((name, count, avg))
+        
+    stats.sort(key=lambda x: x[2], reverse=True)
+    
+    with open(output_filename, "w", encoding="utf-8") as file:
+        for name, count, avg in stats:
+            file.write(f"{name} — оцінок: {count} — середній: {avg:.2f}\n")
+            
+        if stats:
+            max_avg = stats[0][2]
+            best_students = [name for name, _, avg in stats if round(avg, 2) == round(max_avg, 2)]
+            best_str = " та ".join(best_students)
+            file.write(f"Найкращий результат: {best_str} — {max_avg:.2f}\n")
+
+grades_data = read_grades("grades.csv")
+generate_report(grades_data, "report.txt")
