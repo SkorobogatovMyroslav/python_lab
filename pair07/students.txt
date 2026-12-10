@@ -1,1 +1,5 @@
-
+Anna;91
+Ivan;78
+Olha;97
+Maksym;85
+Olena;64
