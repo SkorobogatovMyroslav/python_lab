@@ -1,0 +1,3 @@
+Olha Melnyk;IT-10;12,11
+Anna Ivanenko;IT-10;10,11,11
+Ivan Petrenko;IT-10;9,10,9,9
